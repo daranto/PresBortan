@@ -1,0 +1,124 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "Aktiv, wenn Finder im Vordergrund ist" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active when Finder is in the foreground"
+          }
+        }
+      }
+    },
+    "Auswahl öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open selection"
+          }
+        }
+      }
+    },
+    "Bedienungshilfen erforderlich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accessibility permission required"
+          }
+        }
+      }
+    },
+    "Berechtigung fehlt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permission missing"
+          }
+        }
+      }
+    },
+    "Delete" : {
+
+    },
+    "Enter" : {
+
+    },
+    "Finder-Shortcuts" : {
+
+    },
+    "Forward Delete" : {
+
+    },
+    "In den Papierkorb" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Trash"
+          }
+        }
+      }
+    },
+    "PresBortan" : {
+
+    },
+    "PresBortan beenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit PresBortan"
+          }
+        }
+      }
+    },
+    "PresBortan benötigt diese Berechtigung, um Tasten nur im Finder umzuleiten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PresBortan needs this permission to remap keys only in Finder."
+          }
+        }
+      }
+    },
+    "Return" : {
+
+    },
+    "Systemeinstellungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System Settings"
+          }
+        }
+      }
+    },
+    "Tastaturzugriff nicht aktiv" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keyboard access inactive"
+          }
+        }
+      }
+    },
+    "Zugriff erlauben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Access"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
