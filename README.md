@@ -14,3 +14,5 @@ shortcuts only run while Finder is the active application.
 PresBortan is available in English and German. It requires macOS Accessibility
 permission to observe and remap keyboard events in Finder. It does not read file
 contents and does not use network access.
+
+The distributed app is signed with an Apple Developer ID and notarized by Apple.
