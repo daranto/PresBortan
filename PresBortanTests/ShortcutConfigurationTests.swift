@@ -33,4 +33,18 @@ struct ShortcutConfigurationTests {
         #expect(ShortcutConfiguration.disabled.action(for: KeyCode.delete) == nil)
         #expect(ShortcutConfiguration.disabled.action(for: 0) == nil)
     }
+
+    @Test func textEditingDisablesEveryShortcut() {
+        let configuration = ShortcutConfiguration(
+            openWithReturn: true,
+            openWithEnter: true,
+            trashWithDelete: true,
+            trashWithForwardDelete: true
+        )
+
+        #expect(configuration.action(for: KeyCode.returnKey, finderIsEditingText: true) == nil)
+        #expect(configuration.action(for: KeyCode.keypadEnter, finderIsEditingText: true) == nil)
+        #expect(configuration.action(for: KeyCode.delete, finderIsEditingText: true) == nil)
+        #expect(configuration.action(for: KeyCode.forwardDelete, finderIsEditingText: true) == nil)
+    }
 }

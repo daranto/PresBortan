@@ -7,6 +7,7 @@ nonisolated final class KeyboardMonitor: @unchecked Sendable {
     private let configurationProvider: ConfigurationProvider
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
+    private var interceptedKeyCodes = Set<Int64>()
 
     private static let syntheticEventMarker: Int64 = 0x5052_4553_424F_5254
 
@@ -47,6 +48,7 @@ nonisolated final class KeyboardMonitor: @unchecked Sendable {
         }
         runLoopSource = nil
         eventTap = nil
+        interceptedKeyCodes.removeAll()
     }
 
     private func handle(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
@@ -61,12 +63,20 @@ nonisolated final class KeyboardMonitor: @unchecked Sendable {
             return Unmanaged.passUnretained(event)
         }
 
-        guard NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" else {
+        let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
+        if type == .keyUp {
+            guard interceptedKeyCodes.remove(keyCode) != nil else {
+                return Unmanaged.passUnretained(event)
+            }
+            return nil
+        }
+
+        guard type == .keyDown else {
             return Unmanaged.passUnretained(event)
         }
 
-        let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
-        guard let action = configurationProvider().action(for: keyCode) else {
+        guard let frontmostApplication = NSWorkspace.shared.frontmostApplication,
+              frontmostApplication.bundleIdentifier == "com.apple.finder" else {
             return Unmanaged.passUnretained(event)
         }
 
@@ -75,12 +85,52 @@ nonisolated final class KeyboardMonitor: @unchecked Sendable {
             return Unmanaged.passUnretained(event)
         }
 
+        let finderIsEditingText = Self.hasFocusedTextInput(in: frontmostApplication)
+        guard let action = configurationProvider().action(
+            for: keyCode,
+            finderIsEditingText: finderIsEditingText
+        ) else {
+            return Unmanaged.passUnretained(event)
+        }
+
         let isRepeat = event.getIntegerValueField(.keyboardEventAutorepeat) != 0
-        if type == .keyDown, !isRepeat {
+        if !isRepeat {
+            interceptedKeyCodes.insert(keyCode)
             perform(action)
         }
 
         return nil
+    }
+
+    private static func hasFocusedTextInput(in application: NSRunningApplication) -> Bool {
+        let applicationElement = AXUIElementCreateApplication(application.processIdentifier)
+        var focusedValue: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(
+            applicationElement,
+            kAXFocusedUIElementAttribute as CFString,
+            &focusedValue
+        ) == .success,
+            let focusedValue,
+            CFGetTypeID(focusedValue) == AXUIElementGetTypeID()
+        else {
+            return false
+        }
+
+        let focusedElement = focusedValue as! AXUIElement
+        var roleValue: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(
+            focusedElement,
+            kAXRoleAttribute as CFString,
+            &roleValue
+        ) == .success,
+            let role = roleValue as? String
+        else {
+            return false
+        }
+
+        return role == kAXTextFieldRole as String
+            || role == kAXTextAreaRole as String
+            || role == kAXComboBoxRole as String
     }
 
     private func perform(_ action: FinderAction) {

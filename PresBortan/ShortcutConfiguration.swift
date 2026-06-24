@@ -13,8 +13,10 @@ nonisolated struct ShortcutConfiguration: Equatable, Sendable {
         trashWithForwardDelete: false
     )
 
-    func action(for keyCode: Int64) -> FinderAction? {
-        switch keyCode {
+    func action(for keyCode: Int64, finderIsEditingText: Bool = false) -> FinderAction? {
+        guard !finderIsEditingText else { return nil }
+
+        return switch keyCode {
         case KeyCode.returnKey where openWithReturn:
             .open
         case KeyCode.keypadEnter where openWithEnter:
